@@ -84,7 +84,8 @@ of the arXiv versions read.
   above 2c; Park's classifications, Theorems 1.2–1.3, p. 2, need at most 3
   quadrics fewer than the maximum, while here it is c ≥ 4 fewer. Han, Kwak and
   Lee ([arXiv:2512.14454](https://arxiv.org/abs/2512.14454), Tables 1–2,
-  pp. 2–3) list this case as not classified. A hyperplane section of C,
+  pp. 2–3) classify, for d ≥ 2e, only the extremal value C(e, 2) + 1; the
+  value C(e, 2) of this case appears only in rows that assume d ≥ 2e + 1. A hyperplane section of C,
   2r − 2 points in ℙʳ⁻¹, imposes independent conditions on quadrics, so
   Castelnuovo's lemma (Pereira–Pirio, Prop. 2.3.2, p. 66) says nothing about it.
 - **Characteristic.** Park, Petrakiev and Han–Kwak–Lee work in characteristic

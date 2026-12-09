@@ -200,9 +200,9 @@ sources:
     location: "arXiv:2512.14454, 2025"
     relationship: background
     note: >-
-      Read on the page, pp. 1–4 (arXiv v2). Tables 1–2, pp. 2–3, list the row
-      of this theorem (degree at most twice the codimension, one below the
-      extremal value) as not classified. Theorem F prints the class 2H of
+      Read on the page, pp. 1–7 (arXiv v2). Tables 1–2, pp. 2–3, classify, for
+      degree at least twice the codimension, only the extremal value; the
+      value of this theorem appears only in rows that assume a larger degree. Theorem F prints the class 2H of
       extremal curves on a scroll, which shows independently that a
       configuration does not put the curve on a surface of minimal degree for
       r ≥ 6 (r = 5 has the Veronese surface). Characteristic 0. Not used in
