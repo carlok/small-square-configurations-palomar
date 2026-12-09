@@ -1,0 +1,300 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/formalization.schema.json
+# formalization.yaml v0.4
+version: "v0.4"
+
+project:
+  name: "Spaces of polynomials with a small square carry a 2 × 3 configuration"
+  description: >-
+    A Lean 4 and Mathlib proof of the following theorem. Let k be an
+    algebraically closed field, n ≥ 6, and F ⊆ k[X] an n-dimensional space of
+    polynomials of degree at most 2n − 4. If the span F² of the products of two
+    elements of F has dimension at most 3n − 3, then F carries a configuration:
+    linearly independent x₁, x₂ and linearly independent y₁, y₂, y₃ in k[X]
+    with all six products xᵢyⱼ in F. Equivalently, a configuration-free F of
+    this kind has dim F² ≥ 3n − 2. The function-field analogues of Freiman's
+    3k − 4 theorem (Bachoc–Couvreur–Zémor, arXiv:1709.00087; Couvreur–Zémor,
+    arXiv:2408.00183; Tanısalı–Wessel, arXiv:2609.06822) describe the spaces
+    with dim F² ≤ 3 dim F − 4; this statement concerns the next value, 3n − 3,
+    in one degree. It was not found in those three sources, which are the
+    sources read. The intended readers are those working on products of
+    spaces of functions (the function-field side of additive combinatorics,
+    and the squares of algebraic-geometry codes) and on the quadrics and
+    linear series of curves, where a configuration is a 2 × 3 matrix of
+    functions with entries in F. The proof is by Hankel forms: Sylvester's
+    theorem on the kernel of a degenerate Hankel form (included as a module,
+    over any field), a change of variable, and linear algebra in k[X]/(w),
+    which replaces the singular curve and dualizing sheaf of the informal
+    proof. The informal proof and the formal proof were both written by
+    Claude models and agents under Carlo Perassi's direction. This repository
+    is a self-contained extract of the theorem from the library
+    github.com/carlok/diaz-modulus-lean, which is the canonical home of the
+    proof.
+  authors:
+    - "Carlo Perassi"
+  license: "Apache-2.0"
+  responsible_maintainers:
+    - "Carlo Perassi"
+
+# No `repository` block: this repository contains the whole proof development.
+
+classification:
+  arxiv: ["math.AG", "math.CO", "cs.LO"]
+  msc2020: ["14H51", "11P70", "13D40", "68V20"]
+
+sources:
+  - title: "Solo rounds on configuration-free spaces, Theorem D (notes, December 2026)"
+    authors:
+      - "Carlo Perassi"
+    type: "original-proof"
+    location: "https://github.com/carlok/diaz-modulus-lean, reports/fable-solo-rounds-2026-12/NOTE-R3.md (Theorem D), with the referee reports in referees/ and chapter 14 of the blueprint (blueprint/src/chapters/14-small-squares-of-polynomial-spaces.tex), at commit ad432ce251134db0ca7c97214dd90f7c8bf559aa"
+    relationship: formalizes
+    note: >-
+      The informal proof, written by a Claude model working alone in timed
+      rounds that Carlo Perassi ran (the model is named in the notes), and read
+      by two blind referees, independent Claude agents, who found it correct
+      with fixable gaps. The Lean statement is the notes' Theorem D with the
+      configuration taken in k[X]. The Lean proof follows the notes' Steps 1–7
+      but replaces the singular curve and dualizing sheaf of their Corollary T4
+      by linear algebra in k[X]/(w), and makes their projective change of
+      variable an explicit map; chapter 14 of the blueprint gives the formal
+      proof in prose. Listed under Carlo Perassi as the person responsible; no
+      human wrote the mathematics.
+    license: "Apache-2.0"
+    author_endorsement: "n/a"
+  - title: "On a remarkable discovery in the theory of canonical forms and of hyperdeterminants"
+    authors:
+      - "J. J. Sylvester"
+    type: "paper"
+    location: "Philosophical Magazine (4) 2 (1851), 391–410"
+    relationship: formalizes
+    note: >-
+      Sylvester's theorem on the kernel of a degenerate Hankel form (in the
+      form of Iarrobino–Kanev, Chapter 1) is proved over any field as
+      SmallSquareConfigurations.sylvester_hankel_kernel, a step of the proof.
+      It is not a compared statement.
+    license: "unknown"
+    author_endorsement: "n/a"
+  - title: "Power Sums, Gorenstein Algebras, and Determinantal Loci"
+    authors:
+      - "A. Iarrobino"
+      - "V. Kanev"
+    type: "book"
+    location: "Lecture Notes in Mathematics 1721, Springer, 1999, Chapter 1"
+    relationship: background
+    note: >-
+      The modern statement of Sylvester's theorem on Hankel forms used in the
+      proof.
+    license: "unknown"
+    author_endorsement: "not-contacted"
+  - title: "Freiman's 3k − 4 theorem for function fields"
+    authors:
+      - "A. Couvreur"
+      - "G. Zémor"
+    type: "paper"
+    location: "arXiv:2408.00183, 2024"
+    relationship: background
+    note: >-
+      The function-field analogue of Freiman's 3k − 4 theorem, for
+      dim S² ≤ 3 dim S − 4. Read in full; the theorem here, at 3n − 3, was not
+      found in it. Not used in the proof.
+    license: "unknown"
+    author_endorsement: "not-contacted"
+  - title: "High dimensional Riemann–Roch spaces in linear spaces with small squares"
+    authors:
+      - "N. Tanısalı"
+      - "M. Wessel"
+    type: "paper"
+    location: "arXiv:2609.06822, 2026 (preprint)"
+    relationship: background
+    note: >-
+      Closest in method: its weight is the Sylvester rank in genus zero.
+      Read in full; it requires dim S² ≤ 3 dim S − 4, and the theorem here
+      was not found in it. Not used in the proof.
+    license: "unknown"
+    author_endorsement: "not-contacted"
+  - title: "Towards a function field version of Freiman's theorem"
+    authors:
+      - "C. Bachoc"
+      - "A. Couvreur"
+      - "G. Zémor"
+    type: "paper"
+    location: "Algebraic Combinatorics 1 (2018), 501–521; arXiv:1709.00087"
+    relationship: background
+    note: >-
+      The first function-field results of this kind. The theorem here was not
+      found in it. Not used in the proof.
+    license: "unknown"
+    author_endorsement: "not-contacted"
+  - title: "Groupes algébriques et corps de classes"
+    authors:
+      - "J.-P. Serre"
+    type: "book"
+    location: "Hermann, Paris, 1959, Chapter IV"
+    relationship: background
+    note: >-
+      Singular curves and their dualizing sheaf, which the informal proof uses
+      for Corollary T4 and the Lean proof replaces by linear algebra in
+      k[X]/(w).
+    license: "unknown"
+    author_endorsement: "not-contacted"
+
+related_formalizations:
+  - id: "https://github.com/carlok/diaz-modulus-lean"
+    relationship: other
+    note: >-
+      The canonical home of this proof, by the same author, and of a wider
+      library on Diaz's conjecture. The theorem has been there as
+      Diaz.two_by_three_configuration_of_degree_2n_sub_4_of_finrank_sq_le since
+      2026-12-09. This repository copies its import closure (fifty modules,
+      4,655 lines, at commit ad432ce251134db0ca7c97214dd90f7c8bf559aa) with the
+      import paths and the namespace renamed, so that the theorem can be
+      checked on its own. The proofs are the same; corrections are made there
+      first. No other formalisation of this theorem, or of Sylvester's theorem
+      on Hankel forms, is known.
+
+status:
+  scope: >-
+    Formalized and compared: the theorem,
+    SmallSquareConfigurations.two_by_three_configuration_of_degree_2n_sub_4_of_finrank_sq_le_theorem
+    in Challenge.lean. For k algebraically closed, n ≥ 6 and a submodule F of
+    k[X] with F ≤ degreeLT k (2n − 3), finrank F = n and finrank (F * F) ≤
+    3n − 3, there are linearly independent x : Fin 2 → k[X] and
+    y : Fin 3 → k[X] with x i * y j ∈ F for all i, j.
+
+    Proved in the library but not compared: the steps of the proof, among them
+    Sylvester's theorem on Hankel forms over any field
+    (SmallSquareConfigurations.sylvester_hankel_kernel), the reduction to degree
+    exactly 2n − 4
+    (SmallSquareConfigurations.two_by_three_configuration_of_common_root_or_degree_lt),
+    Steps 1–3 (SmallSquareConfigurations.exists_fixed_scheme_of_not_two_by_three_configuration),
+    Corollary T4 in pencil form, over any field
+    (SmallSquareConfigurations.exists_pencil_finrank_ker_ge_of_le_subalgebra_mul),
+    Lemma K (SmallSquareConfigurations.exists_codim_two_ideal_of_finrank_sq_eq_succ)
+    and Step 7 (SmallSquareConfigurations.exists_quadratic_divisor_pencil_of_finrank_eq_six).
+
+    Not formalized: the same question in degree 2n − 3 or 2n − 2, or without
+    a degree bound, which is open in the notes; the equivalence of
+    configurations in k(X) and in k[X]; the curve-theoretic form of
+    Corollary T4 in the notes.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: ["propext", "Classical.choice", "Quot.sound"]
+  main_results:
+    - declaration: "SmallSquareConfigurations.two_by_three_configuration_of_degree_2n_sub_4_of_finrank_sq_le_theorem"
+      file: "Solution.lean"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+    - declaration: "SmallSquareConfigurations.two_by_three_configuration_of_degree_2n_sub_4_of_finrank_sq_le"
+      file: "SmallSquareConfigurations/Basic/two_by_three_configuration_of_degree_2n_sub_4_of_finrank_sq_le.lean"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+
+automation:
+  methods:
+    - method: "agent"
+      models: ["Claude (Anthropic); the model version was not recorded per proof"]
+      framework: "Claude Code"
+      tool_setup: >-
+        Claude agents (Anthropic), under Carlo Perassi's direction, froze a plan
+        of 53 statements before any proof, wrote the Lean statements and
+        proofs, and submitted them to the Prove2Me platform
+        (https://prove2.me), which checked and accepted them on 2026-12-09
+        (the headline as milestone 245). Two frozen statements were false and
+        were dropped; their corrected forms are proved inside the steps that
+        use them. The fifty proofs were then mirrored into diaz-modulus-lean.
+        The proofs use ordinary Mathlib tactics and terms; there is no
+        native_decide.
+      cost:
+        wall_time: "not tracked"
+        spend_usd: "not tracked"
+        hardware: "local machine"
+      prompting_notes: "not recorded"
+    - method: "agent"
+      models: ["Claude Opus 5.5"]
+      framework: "Claude Code"
+      tool_setup: >-
+        A Claude agent made this extract under Carlo Perassi's direction: it
+        copied the fifty modules from diaz-modulus-lean, renamed the import
+        paths and the namespace, and wrote Challenge.lean, Solution.lean, this
+        file, the README and the CI workflow.
+      cost:
+        wall_time: "not tracked"
+        spend_usd: "not tracked"
+        hardware: "local machine"
+      prompting_notes: "not recorded"
+  spend_usd: "not tracked"
+  notes: >-
+    The informal proof, the Lean code and the texts in this repository were
+    written by Claude models and agents (Anthropic) under the direction of
+    Carlo Perassi, who is responsible for them. No claim rests on an assertion
+    by a language model: the proof is checked by Lean's kernel at the pinned
+    toolchain, and the axioms of the compared theorem were audited with
+    #print axioms.
+
+fidelity:
+  divergences: >-
+    None known against the notes' Theorem D. Points a reader may weigh:
+
+    (1) The configuration is required in k[X]. The notes pose the question for
+    subspaces of k(X); every configuration the proof builds is polynomial, and
+    a configuration in k[X] is one in k(X), so the Lean conclusion is at least
+    as strong. The converse equivalence is not formalized.
+
+    (2) Degree at most 2n − 4 is written F ≤ degreeLT k (2 * n - 3), strict
+    degree below 2n − 3. The truncated subtraction of ℕ does not truncate for
+    n ≥ 6. Degree exactly 2n − 4 is not assumed: spaces of lower degree, or
+    with a common zero, are covered by the reduction step.
+
+    (3) F² is the product of submodules F * F in the k-algebra k[X], that is
+    the span of the products fg with f, g ∈ F.
+
+    (4) k is algebraically closed, as in the notes. The proof uses it for an
+    element of F prime to a given polynomial and for n = 6; whether it can be
+    weakened is not addressed.
+
+    (5) The compared theorem is named
+    SmallSquareConfigurations.two_by_three_configuration_of_degree_2n_sub_4_of_finrank_sq_le_theorem
+    and the library theorem
+    SmallSquareConfigurations.two_by_three_configuration_of_degree_2n_sub_4_of_finrank_sq_le.
+    The names differ only because Challenge and Solution must declare the same
+    name while Solution imports the library. The two statements are the same
+    term.
+
+review:
+  status: "machine-checked; no human expert review of the Lean"
+  reviewers: []
+  notes: >-
+    Checks made: the Prove2Me platform checked and accepted the proofs when they
+    were first submitted. Two blind referees, independent Claude agents, read
+    the informal proof and found it correct with fixable gaps; they are not
+    human reviewers. This repository builds with lake build under
+    leanprover/lean4:v4.36.0 with Mathlib v4.36.0. #print axioms lists only
+    propext, Classical.choice and Quot.sound for the compared theorem and for
+    the library theorem. The compared statement is the same Lean term in
+    Challenge.lean and in Solution.lean, and the same as that of the library
+    theorem, checked by printing the three elaborated types in full, with every
+    implicit and instance argument, from separate environments. Comparator (the
+    toolchain's lake comparator, sandboxed with bubblewrap on Linux) runs in
+    this repository's CI; it was not run locally, on macOS. No mathematician
+    has reviewed the informal proof or the Lean code, and the Challenge
+    statement has not been reviewed against the sources by anyone independent
+    of its authors.
+
+alignment:
+  namespace: "SmallSquareConfigurations"
+  statements:
+    - source: "Theorem D of the December 2026 notes (reports/fable-solo-rounds-2026-12/NOTE-R3.md in diaz-modulus-lean): spaces of polynomials of degree at most 2n − 4 with dim F² ≤ 3n − 3 carry a configuration"
+      lean: "SmallSquareConfigurations.two_by_three_configuration_of_degree_2n_sub_4_of_finrank_sq_le_theorem"
+      module: "Challenge"
+      status: "proved"
+      note: >-
+        k is an algebraically closed field; F : Submodule k k[X] is the space;
+        hF says every element has degree at most 2n − 4; hdim is dim F = n;
+        hsq is dim F² ≤ 3n − 3 with F² = F * F; the conclusion gives linearly
+        independent x₁, x₂ and y₁, y₂, y₃ in k[X] with every xᵢyⱼ ∈ F. Proved
+        by the library theorem
+        SmallSquareConfigurations.two_by_three_configuration_of_degree_2n_sub_4_of_finrank_sq_le.
+
+acknowledgements: >-
+  The Mathlib community, for Lean 4 and Mathlib; and the Prove2Me platform,
+  where the proofs were first submitted and checked.
