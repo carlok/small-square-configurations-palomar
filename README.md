@@ -18,6 +18,17 @@ theorem SmallSquareConfigurations.two_by_three_configuration_of_degree_2n_sub_4_
       ∀ i j, x i * y j ∈ F
 ```
 
+**The same theorem, geometrically.** Put r = n − 1. A basis of F maps the
+projective line to a rational curve C of degree at most 2r − 2 spanning ℙʳ.
+Linear forms on C are the elements of F and quadrics on C are the elements of
+F², so dim F² is the number of conditions C imposes on quadrics. A
+configuration is a 2 × 3 matrix of linear forms whose 2 × 2 minors vanish on C.
+So: *over an algebraically closed field, a rational curve of degree at most
+2r − 2 spanning ℙʳ, r ≥ 5, that imposes at most 3r conditions on quadrics (lies
+on at least (r − 1)(r − 2)/2 independent quadrics) lies on the rank-one locus of
+a 1-generic 2 × 3 matrix of linear forms.* The Lean states the algebraic form
+above.
+
 Read the other way round: an n-dimensional space of polynomials of degree at
 most 2n − 4 with no configuration has dim F² ≥ 3n − 2. The theorem is called
 Theorem D in the notes where its proof was first written (below); the name is
@@ -35,11 +46,69 @@ high-dimensional Riemann–Roch spaces inside spaces with small squares. All thr
 stop at dim F² ≤ 3 dim F − 4. The theorem here is about the next value,
 3n − 3, in one degree (2n − 4), and its conclusion is a configuration, that is,
 a 2 × 3 matrix of functions whose entries span part of F, rather than a
-Riemann–Roch space. It was not found in the sources read, which are these three
-papers (the second and third read in full). That is a statement about what was
+Riemann–Roch space. It was not found in the sources read: these three papers
+(the second and third read in full), Wessel
+([arXiv:2405.10724](https://arxiv.org/abs/2405.10724), 2024), and the
+Castelnuovo-theory sources of the section below. That is a statement about what was
 read, not a claim of priority.
 
 `Challenge.lean` explains how to read the Lean statement.
+
+## Relation to Castelnuovo theory
+
+The geometric form puts the theorem next to Castelnuovo theory, which turns
+counts of quadrics through a curve into a scroll. That literature was read on
+9 December 2026 by two Claude agents (not humans), the second trying to refute
+the first; what follows is what both readings support. Page numbers are those
+of the arXiv versions read.
+
+- **Where the theorem sits.** If F has a common zero or no element of degree
+  exactly 2n − 4, a configuration follows by linear algebra alone. Otherwise C
+  has degree 2c, c = r − 1, and Park's bound on the number a₂ of quadrics
+  through a variety, a₂ ≤ C(c + 1, 2) − min{d − c − 1, c}
+  ([arXiv:1909.04859](https://arxiv.org/abs/1909.04859), (1.1), p. 2), gives
+  dim F² ≥ 3n − 4. So the theorem concerns dim F² ∈ {3n − 4, 3n − 3}.
+- **Range.** The generalized Castelnuovo lemma (Fano, Eisenbud–Harris,
+  *Curves in projective space*, 1982, pp. 103–106, as cited by Pereira–Pirio,
+  [arXiv:1107.0595](https://arxiv.org/abs/1107.0595), Prop. 2.3.14, p. 73;
+  Petrakiev, [arXiv:math/0604517](https://arxiv.org/abs/math/0604517),
+  Lemma 3.3, p. 10) applied to points of the curve gives a configuration for
+  dim F² ≤ 3n − 5. At dim F² = 3n − 4, Park's Proposition 3.1(2), p. 5, the case
+  k = c of its hypothesis 1 ≤ k ≤ c in characteristic 0, gives only that the
+  curve is arithmetically Cohen–Macaulay; the configuration then takes a short
+  further step (Lemma G and Corollary T4 of the notes) that was not found in
+  print. dim F² = 3n − 3 is the case k = c + 1, beyond Proposition 3.1, and no
+  printed result read reaches it.
+- **The classical statements need long curves.** Classical Castelnuovo
+  (d ≥ 2c + 3), Fano (d ≥ 2c + 5) and Park's Theorem 1.4, p. 3, need a degree
+  above 2c; Park's classifications, Theorems 1.2–1.3, p. 2, need at most 3
+  quadrics fewer than the maximum, while here it is c ≥ 4 fewer. Han, Kwak and
+  Lee ([arXiv:2512.14454](https://arxiv.org/abs/2512.14454), Tables 1–2,
+  pp. 2–3) list this case as not classified. A hyperplane section of C,
+  2r − 2 points in ℙʳ⁻¹, imposes independent conditions on quadrics, so
+  Castelnuovo's lemma (Pereira–Pirio, Prop. 2.3.2, p. 66) says nothing about it.
+- **Characteristic.** Park, Petrakiev and Han–Kwak–Lee work in characteristic
+  0. The theorem holds over every algebraically closed field.
+- **A configuration is not a scroll.** Rational curves with r − 2 general
+  nodes, embedded linearly normally, have dim F² = 3n − 4. On a scroll they
+  would have class 2H (printed independently in Han–Kwak–Lee, Theorem F), which
+  r − 2 ≥ 3 general nodes rule out; so for r ≥ 6 they lie on no surface of
+  minimal degree, and for r = 5 only on the Veronese surface, when
+  O_C(1) ≅ ω_C^⊗2. The theorem gives them a configuration. So it cannot be
+  derived through "C lies on a surface scroll".
+- **Sharpness.** For n = 6 the bound is sharp: a space F of dimension 6 inside
+  the polynomials of degree at most 8 with f(3) = 7f(−5) (one node, F of
+  codimension 2 there), with random integer coefficients, has dim F² = 16 = 3n − 2
+  and no configuration, checked exactly over ℚ (the map F ⊗ I₂ → Sym³F is
+  injective, rank 30 of 30). For n ≥ 7 sharpness is open. The script is in the
+  library, `reports/fable-solo-rounds-2026-12/castelnuovo/`.
+- **Function-field Freiman.** Couvreur–Zémor (Thm. 1), Tanısalı–Wessel
+  (Conjecture A) and Wessel ([arXiv:2405.10724](https://arxiv.org/abs/2405.10724),
+  the case dim S² = 2 dim S + 1 for rational function fields) stop at 3k − 4 or
+  below.
+
+The theorem was not found in these sources either. That is a statement about
+what was read, not a claim of priority.
 
 ## The mathematics in short
 

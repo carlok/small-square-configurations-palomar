@@ -16,7 +16,16 @@ project:
     arXiv:2408.00183; Tanısalı–Wessel, arXiv:2609.06822) describe the spaces
     with dim F² ≤ 3 dim F − 4; this statement concerns the next value, 3n − 3,
     in one degree. It was not found in those three sources, which are the
-    sources read. The intended readers are those working on products of
+    sources read. Geometrically, a basis of F maps the projective line to a
+    rational curve of degree at most 2r − 2 in ℙʳ (r = n − 1), and the theorem
+    says that if the curve imposes at most 3r conditions on quadrics, it lies
+    on the rank-one locus of a 1-generic 2 × 3 matrix of linear forms. In
+    Castelnuovo theory (Park, arXiv:1909.04859; Pereira–Pirio,
+    arXiv:1107.0595; Petrakiev, arXiv:math/0604517; Han–Kwak–Lee,
+    arXiv:2512.14454), also read, a configuration follows for
+    dim F² ≤ 3n − 5, and at 3n − 4 Park's Proposition 3.1(2) gives only that
+    the curve is arithmetically Cohen–Macaulay, in characteristic 0; 3n − 3
+    is beyond those results. The bound is sharp for n = 6. The intended readers are those working on products of
     spaces of functions (the function-field side of additive combinatorics,
     and the squares of algebraic-geometry codes) and on the quadrics and
     linear series of curves, where a configuration is a 2 × 3 matrix of
@@ -123,6 +132,107 @@ sources:
     note: >-
       The first function-field results of this kind. The theorem here was not
       found in it. Not used in the proof.
+    license: "unknown"
+    author_endorsement: "not-contacted"
+  - title: "On hyperquadrics containing projective varieties"
+    authors:
+      - "E. Park"
+    type: "paper"
+    location: "arXiv:1909.04859, 2019"
+    relationship: background
+    note: >-
+      Read on the page (arXiv v1). The bound (1.1), p. 2, gives
+      dim F² ≥ 3n − 4 for base-point-free F of degree exactly 2n − 4.
+      Proposition 3.1(2), p. 5, assumes 1 ≤ k ≤ c; its case k = c covers
+      dim F² = 3n − 4 and says only that the curve is arithmetically
+      Cohen–Macaulay. dim F² = 3n − 3 is k = c + 1, outside it, and the
+      classifications of Theorems 1.2–1.4, pp. 2–3, need a deficit of at most
+      3 or a degree of at least 2c + 3. Characteristic 0. Not used in the
+      proof.
+    license: "unknown"
+    author_endorsement: "not-contacted"
+  - title: "An Invitation to Web Geometry"
+    authors:
+      - "J. V. Pereira"
+      - "L. Pirio"
+    type: "book"
+    location: "IMPA Monographs 2, Springer, 2015; arXiv:1107.0595, Section 2.3"
+    relationship: background
+    note: >-
+      Castelnuovo's lemma (Proposition 2.3.2, p. 66 of the arXiv version) and
+      the generalized Castelnuovo lemma (Proposition 2.3.14, p. 73), with the
+      proof of Eisenbud–Harris. Applied to points of the curve, the second
+      gives a configuration only for dim F² ≤ 3n − 5; applied to a hyperplane
+      section it says nothing in this degree. Not used in the proof.
+    license: "unknown"
+    author_endorsement: "not-contacted"
+  - title: "Curves in Projective Space"
+    authors:
+      - "D. Eisenbud"
+      - "J. Harris"
+    type: "book"
+    location: "Séminaire de Mathématiques Supérieures 85, Presses de l'Université de Montréal, 1982, pp. 103–106"
+    relationship: background
+    note: >-
+      The generalized Castelnuovo lemma, cited as Pereira–Pirio cite it; not
+      read directly. Not used in the proof.
+    license: "unknown"
+    author_endorsement: "not-contacted"
+  - title: "A step in Castelnuovo theory via Gröbner bases"
+    authors:
+      - "I. Petrakiev"
+    type: "paper"
+    location: "arXiv:math/0604517, 2006"
+    relationship: background
+    note: >-
+      Lemma 3.3, p. 10 (Fano, Eisenbud–Harris): points in uniform position
+      imposing 2s + m conditions on quadrics, m ≤ s − 2, lie on an
+      m-dimensional rational normal scroll. Its hypothesis excludes 3n − 4 and
+      3n − 3. Characteristic 0. Not used in the proof.
+    license: "unknown"
+    author_endorsement: "not-contacted"
+  - title: "Hierarchical structure of graded Betti numbers in the quadratic strand"
+    authors:
+      - "J. I. Han"
+      - "S. Kwak"
+      - "W. Lee"
+    type: "paper"
+    location: "arXiv:2512.14454, 2025"
+    relationship: background
+    note: >-
+      Read on the page, pp. 1–4 (arXiv v2). Tables 1–2, pp. 2–3, list the row
+      of this theorem (degree at most twice the codimension, one below the
+      extremal value) as not classified. Theorem F prints the class 2H of
+      extremal curves on a scroll, which shows independently that a
+      configuration does not put the curve on a surface of minimal degree for
+      r ≥ 6 (r = 5 has the Veronese surface). Characteristic 0. Not used in
+      the proof.
+    license: "unknown"
+    author_endorsement: "not-contacted"
+  - title: "Determinantal equations for curves of high degree"
+    authors:
+      - "D. Eisenbud"
+      - "J. Koh"
+      - "M. Stillman"
+    type: "paper"
+    location: "Amer. J. Math. 110 (1988), 513–539"
+    relationship: background
+    note: >-
+      Goes from a factorisation of the line bundle to determinantal
+      equations, not from a count of quadrics to a factorisation. Recalled,
+      not re-read. Not used in the proof.
+    license: "unknown"
+    author_endorsement: "not-contacted"
+  - title: "On Freiman's theorem in a function field setting"
+    authors:
+      - "M. Wessel"
+    type: "paper"
+    location: "arXiv:2405.10724, 2024"
+    relationship: background
+    note: >-
+      The Bachoc–Couvreur–Zémor conjecture for rational function fields when
+      dim S² = 2 dim S + 1 (abstract, Conjecture 1.3). Well below 3n − 3. Not
+      used in the proof.
     license: "unknown"
     author_endorsement: "not-contacted"
   - title: "Groupes algébriques et corps de classes"
