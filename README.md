@@ -180,7 +180,7 @@ forms was found either.
 
 ## Build and check
 
-Lean `v4.36.0` and Mathlib `v4.36.0`, as pinned in `lean-toolchain` and
+Lean `v4.37.1` and Mathlib `v4.37.1`, as pinned in `lean-toolchain` and
 `lake-manifest.json`.
 
 ```sh
