@@ -378,7 +378,7 @@ review:
     were first submitted. Two blind referees, independent Claude agents, read
     the informal proof and found it correct with fixable gaps; they are not
     human reviewers. This repository builds with lake build under
-    leanprover/lean4:v4.36.0 with Mathlib v4.36.0. #print axioms lists only
+    leanprover/lean4:v4.37.1 with Mathlib v4.37.1. #print axioms lists only
     propext, Classical.choice and Quot.sound for the compared theorem and for
     the library theorem. The compared statement is the same Lean term in
     Challenge.lean and in Solution.lean, and the same as that of the library
